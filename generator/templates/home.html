@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Image Generator</title>
+</head>
+<body>
+    
+    <h1>AI Story Illustration Generator</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="prompt" placeholder="Enter Scene....">
+        <button type="submit">Generate Image</button>
+    </form>
+
+    {% if image %}
+        <h2>Generated Image</h2>
+        <img src="data:image/png;base64,{{ image }}" alt="Generated Image" width="500">
+    {% endif %}
+
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+</body>
+</html>
